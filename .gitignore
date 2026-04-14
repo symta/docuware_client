@@ -1,0 +1,21 @@
+# Environnement
+.env
+.env.*
+
+# Ruby / Bundler
+*.gem
+Gemfile.lock
+pkg/
+vendor/bundle/
+.bundle/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
