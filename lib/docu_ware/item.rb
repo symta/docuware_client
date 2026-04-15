@@ -2,22 +2,24 @@ module DocuWare
   class Item
     include ActiveModel::Model
 
-    FIELDS = %w[
-      TYPE_DE_DOCUMENT
-      NDEG_DONNEUR_D_ORDRE
-      NDEG_DOCUMENT
-      DATE
-      NDEG_COMMANDE
-      NDEG_DEVIS
-      MONTANT_HT
-      TYPE_DE_RETOUR
-      TYPE_DE_COMMANDE
-      NDEG_DOC_EXTERNE
-    ].freeze
+    def self.fields
+      %w[
+        TYPE_DE_DOCUMENT
+        NDEG_DONNEUR_D_ORDRE
+        NDEG_DOCUMENT
+        DATE
+        NDEG_COMMANDE
+        NDEG_DEVIS
+        MONTANT_HT
+        TYPE_DE_RETOUR
+        TYPE_DE_COMMANDE
+        NDEG_DOC_EXTERNE
+      ].freeze
+    end
 
     attr_reader :id
 
-    FIELDS.each do |field_name|
+    fields.each do |field_name|
       attr_accessor field_name.downcase
     end
 
@@ -26,7 +28,7 @@ module DocuWare
 
       (data["Fields"] || []).each do |field|
         name = field["FieldName"]
-        next unless FIELDS.include?(name)
+        next unless self.class.fields.include?(name)
         self.send("#{name.downcase}=", field["Item"])
       end
     end
